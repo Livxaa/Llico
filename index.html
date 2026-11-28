@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lilico — Regulação Emocional e Educação Positiva</title>
+  <link rel="stylesheet" href="./estilos/base.css" />
+  <link rel="stylesheet" href="./estilos/abertura.css" />
+  <link rel="stylesheet" href="./estilos/acesso.css" />
+  <link rel="stylesheet" href="./estilos/crianca.css" />
+  <link rel="stylesheet" href="./estilos/pais.css" />
+</head>
+<body>
+  <!-- 1. Tela de Abertura (Splash Screen) -->
+  <div id="tela-abertura" class="abertura" aria-label="Abrindo Lilico">
+    <div class="abertura-emblema">
+      <span class="abertura-icone">🐾</span>
+    </div>
+    <h1 class="abertura-titulo">Lilico</h1>
+    <p class="abertura-subtitulo">Sentir, brincar e cuidar juntos</p>
+  </div>
+
+  <!-- Moldura Mobile / Aplicativo -->
+  <div class="app-casca">
+    <!-- 2. Tela de Acesso (Login / Cadastro) -->
+    <section id="tela-acesso" class="tela ativa" aria-label="Acesso">
+      <header class="topo-acesso">
+        <div class="mascote-bolha">🐾</div>
+        <h2>Lilico</h2>
+        <p id="subtitulo-acesso">Entre para começar a jornada emocional</p>
+      </header>
+
+      <div class="abas-acesso" role="tablist">
+        <button type="button" id="aba-login" class="aba ativa" role="tab" aria-selected="true">Entrar</button>
+        <button type="button" id="aba-cadastro" class="aba" role="tab" aria-selected="false">Cadastrar</button>
+      </div>
+
+      <!-- Formulário de Login -->
+      <form id="form-login" class="formulario ativa">
+        <div class="campo">
+          <label for="login-usuario">E-mail ou nome de usuário</label>
+          <input id="login-usuario" type="text" placeholder="ex: familia@lilico.app" required />
+        </div>
+
+        <div class="campo">
+          <label for="login-senha">Senha</label>
+          <input id="login-senha" type="password" placeholder="••••••••" required />
+        </div>
+
+        <p id="mensagem-acesso" class="mensagem-feedback" aria-live="polite"></p>
+        <button type="submit" class="btn-primario">Entrar</button>
+      </form>
+
+      <!-- Formulário de Cadastro -->
+      <form id="form-cadastro" class="formulario">
+        <div class="campo">
+          <label for="cad-responsavel">Nome do responsável</label>
+          <input id="cad-responsavel" type="text" placeholder="Ex: Ana Paula" required />
+        </div>
+
+        <div class="campo">
+          <label for="cad-crianca">Nome ou apelido da criança</label>
+          <input id="cad-crianca" type="text" placeholder="Ex: Leo" required />
+        </div>
+
+        <div class="campo">
+          <label for="cad-email">E-mail</label>
+          <input id="cad-email" type="email" placeholder="familia@exemplo.com" required />
+        </div>
+
+        <div class="campo">
+          <label for="cad-senha">Crie uma senha</label>
+          <input id="cad-senha" type="password" placeholder="Mínimo 4 caracteres" minlength="4" required />
+        </div>
+
+        <button type="submit" class="btn-primario">Criar conta e continuar</button>
+      </form>
+    </section>
+
+    <!-- 3. Tela de Escolha de Perfil (Criança ou Pais) -->
+    <section id="tela-perfil" class="tela" aria-label="Escolha de perfil">
+      <header class="cabecalho-app">
+        <div>
+          <span class="etiqueta-perfil">Quem vai usar agora?</span>
+          <h2 id="saudacao-perfil">Olá!</h2>
+        </div>
+        <button type="button" class="btn-sair" data-acao="sair">Sair</button>
+      </header>
+
+      <p class="texto-apoio">Escolha o espaço da criança para registrar emoções e brincar, ou o espaço dos pais para acompanhar o histórico e dicas.</p>
+
+      <div class="cartoes-perfil">
+        <button type="button" id="escolher-crianca" class="cartao-perfil cartao-crianca">
+          <span class="emoji-grande">🦁</span>
+          <strong>Espaço da Criança</strong>
+          <span>Check-in de emoções e brincadeiras</span>
+        </button>
+
+        <button type="button" id="escolher-pais" class="cartao-perfil cartao-pais">
+          <span class="emoji-grande">📘</span>
+          <strong>Espaço dos Pais</strong>
+          <span>Histórico emocional e educação positiva</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Tela Inicial da Criança (Emoções + Sugestão de Brincadeiras) -->
+    <section id="tela-crianca" class="tela" aria-label="Tela da criança">
+      <header class="cabecalho-app">
+        <div>
+          <span class="etiqueta-perfil crianca">Modo Criança</span>
+          <h2 id="nome-crianca-topo">Como você está hoje?</h2>
+        </div>
+        <button type="button" class="btn-secundario-pequeno" data-acao="trocar-perfil">Perfis</button>
+      </header>
+
+      <div class="bloco-emocoes">
+        <p class="rotulo-secao">Escolha uma emoção:</p>
+        <div id="grade-emocoes" class="grade-emocoes">
+          <button type="button" class="btn-emocao" data-emocao="Feliz" data-emoji="😄">
+            <span>😄</span>
+            <span>Feliz</span>
+          </button>
+          <button type="button" class="btn-emocao" data-emocao="Calmo" data-emoji="🌿">
+            <span>🌿</span>
+            <span>Calmo</span>
+          </button>
+          <button type="button" class="btn-emocao" data-emocao="Bravo" data-emoji="😠">
+            <span>😠</span>
+            <span>Bravo</span>
+          </button>
+          <button type="button" class="btn-emocao" data-emocao="Triste" data-emoji="😢">
+            <span>😢</span>
+            <span>Triste</span>
+          </button>
+          <button type="button" class="btn-emocao" data-emocao="Ansioso" data-emoji="😟">
+            <span>😟</span>
+            <span>Ansioso</span>
+          </button>
+          <button type="button" class="btn-emocao" data-emocao="Surpreso" data-emoji="😮">
+            <span>😮</span>
+            <span>Surpreso</span>
+          </button>
+        </div>
+      </div>
+
+      <article id="card-brincadeira" class="card-brincadeira" aria-live="polite">
+        <div class="brincadeira-topo">
+          <span id="brincadeira-emoji" class="brincadeira-emoji">🐾</span>
+          <div>
+            <span class="etiqueta-brincadeira">Sugestão de brincadeira</span>
+            <h3 id="brincadeira-titulo">Toque em uma emoção acima</h3>
+          </div>
+        </div>
+        <p id="brincadeira-descricao" class="brincadeira-descricao">
+          Assim que você escolher como está sentindo-se, o Lilico vai sugerir uma atividade divertida ou tranquila para esse momento.
+        </p>
+        <div class="acoes-brincadeira">
+          <button type="button" id="btn-outra-brincadeira" class="btn-contorno" disabled>Outra ideia</button>
+          <button type="button" id="btn-salvar-emocao" class="btn-verde" disabled>Guardar emoção</button>
+        </div>
+        <p id="aviso-salvo" class="aviso-salvo" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <!-- 5. Tela Inicial dos Pais (Histórico + Dicas e Links de Apoio) -->
+    <section id="tela-pais" class="tela" aria-label="Tela dos pais">
+      <header class="cabecalho-app">
+        <div>
+          <span class="etiqueta-perfil pais">Espaço dos Pais</span>
+          <h2>Acompanhamento de <span id="nome-crianca-pais">sua criança</span></h2>
+        </div>
+        <button type="button" class="btn-secundario-pequeno" data-acao="trocar-perfil">Perfis</button>
+      </header>
+
+      <section class="secao-pais">
+        <div class="cabecalho-secao">
+          <h3>Histórico de emoções</h3>
+          <button type="button" id="btn-limpar-historico" class="btn-texto-perigo">Limpar</button>
+        </div>
+        <ul id="lista-historico" class="lista-historico"></ul>
+      </section>
+
+      <section class="secao-pais">
+        <h3>Dicas e materiais de apoio</h3>
+        <div id="lista-dicas" class="lista-dicas"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="./codigos/dados.js"></script>
+  <script src="./codigos/abertura.js"></script>
+  <script src="./codigos/acesso.js"></script>
+  <script src="./codigos/crianca.js"></script>
+  <script src="./codigos/pais.js"></script>
+  <script src="./codigos/app.js"></script>
+</body>
+</html>
