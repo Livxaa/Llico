@@ -12,20 +12,22 @@
 </head>
 <body>
   <!-- 1. Tela de Abertura (Splash Screen) -->
-  <div id="tela-abertura" class="abertura" aria-label="Abrindo Lilico">
+  <div id="tela-abertura" class="abertura" aria-label="Tela de abertura">
     <div class="abertura-emblema">
-      <span class="abertura-icone">🐾</span>
+      <img src="recursos/imagens/logo.png" alt="Logo do Lilico" class="abertura-logo" />
     </div>
     <h1 class="abertura-titulo">Lilico</h1>
     <p class="abertura-subtitulo">Sentir, brincar e cuidar juntos</p>
   </div>
-
+    
   <!-- Moldura Mobile / Aplicativo -->
   <div class="app-casca">
     <!-- 2. Tela de Acesso (Login / Cadastro) -->
     <section id="tela-acesso" class="tela ativa" aria-label="Acesso">
       <header class="topo-acesso">
-        <div class="mascote-bolha">🐾</div>
+        <div class="mascote-bolha">
+          <img src="recursos/imagens/feliz.png" alt="Mascote Lilico feliz" class="mascote-imagem" />
+        </div>
         <h2>Lilico</h2>
         <p id="subtitulo-acesso">Entre para começar a jornada emocional</p>
       </header>
@@ -34,6 +36,7 @@
         <button type="button" id="aba-login" class="aba ativa" role="tab" aria-selected="true">Entrar</button>
         <button type="button" id="aba-cadastro" class="aba" role="tab" aria-selected="false">Cadastrar</button>
       </div>
+
 
       <!-- Formulário de Login -->
       <form id="form-login" class="formulario ativa">
@@ -77,7 +80,7 @@
       </form>
     </section>
 
-    <!-- 3. Tela de Escolha de Perfil (Criança ou Pais) -->
+        <!-- 3. Tela de Escolha de Perfil (Criança ou Pais) -->
     <section id="tela-perfil" class="tela" aria-label="Escolha de perfil">
       <header class="cabecalho-app">
         <div>
@@ -91,13 +94,17 @@
 
       <div class="cartoes-perfil">
         <button type="button" id="escolher-crianca" class="cartao-perfil cartao-crianca">
-          <span class="emoji-grande">🦁</span>
+          <span class="emoji-grande">
+            <img src="./recursos/imagens/feliz.png" alt="Leopardo criança" class="perfil-imagem" />
+          </span>
           <strong>Espaço da Criança</strong>
           <span>Check-in de emoções e brincadeiras</span>
         </button>
 
         <button type="button" id="escolher-pais" class="cartao-perfil cartao-pais">
-          <span class="emoji-grande">📘</span>
+          <span class="emoji-grande">
+            <img src="./recursos/imagens/responsavel.png" alt="Leopardo responsável" class="perfil-imagem" />
+          </span>
           <strong>Espaço dos Pais</strong>
           <span>Histórico emocional e educação positiva</span>
         </button>
@@ -118,28 +125,24 @@
         <p class="rotulo-secao">Escolha uma emoção:</p>
         <div id="grade-emocoes" class="grade-emocoes">
           <button type="button" class="btn-emocao" data-emocao="Feliz" data-emoji="😄">
-            <span>😄</span>
+            <img src="./recursos/imagens/feliz.png" alt="Feliz" class="emocao-imagem" />
             <span>Feliz</span>
           </button>
           <button type="button" class="btn-emocao" data-emocao="Calmo" data-emoji="🌿">
-            <span>🌿</span>
+            <img src="./recursos/imagens/calmo.png" alt="Calmo" class="emocao-imagem" />
             <span>Calmo</span>
           </button>
           <button type="button" class="btn-emocao" data-emocao="Bravo" data-emoji="😠">
-            <span>😠</span>
+            <img src="./recursos/imagens/bravo.png" alt="Bravo" class="emocao-imagem" />
             <span>Bravo</span>
           </button>
           <button type="button" class="btn-emocao" data-emocao="Triste" data-emoji="😢">
-            <span>😢</span>
+            <img src="./recursos/imagens/triste.png" alt="Triste" class="emocao-imagem" />
             <span>Triste</span>
           </button>
           <button type="button" class="btn-emocao" data-emocao="Ansioso" data-emoji="😟">
-            <span>😟</span>
+            <img src="./recursos/imagens/ansioso.png" alt="Ansioso" class="emocao-imagem" />
             <span>Ansioso</span>
-          </button>
-          <button type="button" class="btn-emocao" data-emocao="Surpreso" data-emoji="😮">
-            <span>😮</span>
-            <span>Surpreso</span>
           </button>
         </div>
       </div>

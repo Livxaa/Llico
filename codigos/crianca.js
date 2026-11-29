@@ -7,6 +7,14 @@ function configurarTelaCrianca(estado, aoAtualizarHistorico) {
   const btnSalvar = document.getElementById("btn-salvar-emocao");
   const avisoSalvo = document.getElementById("aviso-salvo");
 
+  const emojisPadraoPorEmocao = {
+    Feliz: "🎉",
+    Calmo: "🌿",
+    Bravo: "🎈",
+    Triste: "🧸",
+    Ansioso: "🌬️"
+  };
+
   let emocaoAtual = null;
   let emojiAtual = null;
   let indiceIdeia = 0;
@@ -17,7 +25,8 @@ function configurarTelaCrianca(estado, aoAtualizarHistorico) {
     if (!lista.length) return;
 
     const ideia = lista[indiceIdeia % lista.length];
-    emojiBrincadeira.textContent = ideia.emoji;
+    emojiBrincadeira.textContent =
+      ideia.emoji || emojisPadraoPorEmocao[emocaoAtual] || "🎈";
     tituloBrincadeira.textContent = ideia.titulo;
     descBrincadeira.textContent = ideia.descricao;
     btnOutra.disabled = lista.length <= 1;

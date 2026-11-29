@@ -3,7 +3,7 @@ const CHAVE_DADOS = "lilico_dados_v1";
 const BRINCADEIRAS_POR_EMOCAO = {
   Feliz: [
     {
-      emoji: "🎉",
+      image: ".recursos/imagens/feliz.png",
       titulo: "Dança da Vitória",
       descricao: "Escolha sua música favorita e faça 3 passos bem divertidos para comemorar o que deixou você feliz hoje."
     },
@@ -15,7 +15,7 @@ const BRINCADEIRAS_POR_EMOCAO = {
   ],
   Calmo: [
     {
-      emoji: "🧩",
+      image: ".recursos/imagens/calmo.png",
       titulo: "Caça aos Detalhes",
       descricao: "Olhe ao redor e encontre 3 coisas azuis e 2 coisas macias sem correr."
     },
@@ -27,7 +27,7 @@ const BRINCADEIRAS_POR_EMOCAO = {
   ],
   Bravo: [
     {
-      emoji: "🎈",
+      image: ".recursos/imagens/bravo.png",
       titulo: "Sopro do Balão Gigante",
       descricao: "Puxe o ar pelo nariz contando até 3 e solte devagar pela boca como se enchesse um balão."
     },
@@ -39,7 +39,7 @@ const BRINCADEIRAS_POR_EMOCAO = {
   ],
   Triste: [
     {
-      emoji: "🤗",
+      image: ".recusos/imagens/triste.png",
       titulo: "Pedido de Colo ou Abraço",
       descricao: "Vá até alguém de confiança e diga: 'Hoje eu estou um pouco triste, posso ganhar um abraço?'."
     },
@@ -51,7 +51,7 @@ const BRINCADEIRAS_POR_EMOCAO = {
   ],
   Ansioso: [
     {
-      emoji: "🐢",
+      image: ".recursos/imagens/ansioso.png",
       titulo: "Modo Tartaruga",
       descricao: "Encolha os ombros devagar, respire fundo e ande bem devagar como uma tartaruga tranquila."
     },
@@ -61,18 +61,7 @@ const BRINCADEIRAS_POR_EMOCAO = {
       descricao: "Diga em voz alta 2 coisas que você vê, 2 que você ouve e 1 que você pode tocar agora."
     }
   ],
-  Surpreso: [
-    {
-      emoji: "🕵️",
-      titulo: "Pequeno Detetive",
-      descricao: "Conte o que mais chamou sua atenção nessa novidade e o que você acha que vai acontecer depois."
-    },
-    {
-      emoji: "🎭",
-      titulo: "Careta da Novidade",
-      descricao: "Faça uma expressão bem engraçada de surpresa e invente uma história curta sobre o que você descobriu."
-    }
-  ]
+  
 };
 
 const DICAS_PAIS = [
