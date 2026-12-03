@@ -37,8 +37,10 @@ document.addEventListener("DOMContentLoaded", () => {
     irParaTela("perfil");
   });
 
+  // Atualiza o histórico e o gráfico quando a criança guarda uma emoção
   configurarTelaCrianca(estado, () => {
     renderizarHistoricoPais(estado);
+    renderizarGraficoEmocoes(estado);
   });
 
   configurarTelaPais(estado);
@@ -47,8 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
     irParaTela("crianca");
   });
 
+  // Atualiza o histórico e o gráfico ao entrar no Espaço dos Pais
   document.getElementById("escolher-pais").addEventListener("click", () => {
     renderizarHistoricoPais(estado);
+    renderizarGraficoEmocoes(estado);
     irParaTela("pais");
   });
 

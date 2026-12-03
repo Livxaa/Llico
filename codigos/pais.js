@@ -1,3 +1,5 @@
+let meuGraficoEmocoes = null;
+
 function renderizarDicasPais() {
   const container = document.getElementById("lista-dicas");
   if (!container) return;
@@ -63,16 +65,93 @@ function renderizarHistoricoPais(estado) {
   });
 }
 
+function renderizarGraficoEmocoes(estado) {
+  const canvas = document.getElementById("graficoEmocoes");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  // Contabilizar a frequência de cada emoção no estado
+  const contagem = {
+    Feliz: 0,
+    Calmo: 0,
+    Bravo: 0,
+    Triste: 0,
+    Ansioso: 0
+  };
+
+  estado.historico.forEach((item) => {
+    if (contagem[item.emocao] !== undefined) {
+      contagem[item.emocao]++;
+    }
+  });
+
+  // Destruir gráfico anterior para evitar sobreposição ao atualizar
+  if (meuGraficoEmocoes) {
+    meuGraficoEmocoes.destroy();
+  }
+
+  // Criar o novo gráfico com Chart.js
+  meuGraficoEmocoes = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: ["Feliz", "Calmo", "Bravo", "Triste", "Ansioso"],
+      datasets: [{
+        label: "Frequência das Emoções",
+        data: [
+          contagem.Feliz,
+          contagem.Calmo,
+          contagem.Bravo,
+          contagem.Triste,
+          contagem.Ansioso
+        ],
+        backgroundColor: [
+          "rgba(74, 222, 128, 0.7)",  // Verde (Feliz)
+          "rgba(96, 165, 250, 0.7)",  // Azul (Calmo)
+          "rgba(248, 113, 113, 0.7)", // Vermelho (Bravo)
+          "rgba(129, 140, 248, 0.7)", // Índigo (Triste)
+          "rgba(251, 191, 36, 0.7)"   // Amarelo (Ansioso)
+        ],
+        borderColor: [
+          "rgb(74, 222, 128)",
+          "rgb(96, 165, 250)",
+          "rgb(248, 113, 113)",
+          "rgb(129, 140, 248)",
+          "rgb(251, 191, 36)"
+        ],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            stepSize: 1
+          }
+        }
+      }
+    }
+  });
+}
+
 function configurarTelaPais(estado) {
   const btnLimpar = document.getElementById("btn-limpar-historico");
   renderizarDicasPais();
   renderizarHistoricoPais(estado);
+  renderizarGraficoEmocoes(estado);
 
   if (btnLimpar) {
     btnLimpar.addEventListener("click", () => {
       estado.historico = [];
       salvarEstado(estado);
       renderizarHistoricoPais(estado);
+      renderizarGraficoEmocoes(estado);
     });
   }
 }

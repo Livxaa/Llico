@@ -1,4 +1,4 @@
-function configurarTelaCrianca(estado, aoAtualizarHistorico) {
+Tfunction configurarTelaCrianca(estado, aoAtualizarHistorico) {
   const botoesEmocao = document.querySelectorAll(".btn-emocao");
   const emojiBrincadeira = document.getElementById("brincadeira-emoji");
   const tituloBrincadeira = document.getElementById("brincadeira-titulo");
