@@ -168,30 +168,52 @@
       </article>
     </section>
 
-    <!-- 5. Tela Inicial dos Pais (Histórico + Dicas e Links de Apoio) -->
-    <section id="tela-pais" class="tela" aria-label="Tela dos pais">
-      <header class="cabecalho-app">
-        <div>
-          <span class="etiqueta-perfil pais">Espaço dos Pais</span>
-          <h2>Acompanhamento de <span id="nome-crianca-pais">sua criança</span></h2>
-        </div>
-        <button type="button" class="btn-secundario-pequeno" data-acao="trocar-perfil">Perfis</button>
-      </header>
+<!-- 5. Tela Inicial dos Pais -->
+<section id="tela-pais" class="tela" aria-label="Tela dos pais">
+  <header class="cabecalho-app">
+    <div>
+      <span class="etiqueta-perfil pais">Espaço dos Pais</span>
+      <h2>Acompanhamento de <span id="nome-crianca-pais">sua criança</span></h2>
+    </div>
+    <button type="button" class="btn-secundario-pequeno" data-acao="trocar-perfil">Perfis</button>
+  </header>
 
-      <section class="secao-pais">
-        <div class="cabecalho-secao">
-          <h3>Histórico de emoções</h3>
-          <button type="button" id="btn-limpar-historico" class="btn-texto-perigo">Limpar</button>
-        </div>
-        <ul id="lista-historico" class="lista-historico"></ul>
-      </section>
+  <!-- Botões das Abas dos Pais -->
+  <div class="abas-pais" role="tablist" style="display: flex; gap: 5px; margin: 15px 0;">
+    <button type="button" class="btn-aba-pais ativa" data-alvo="aba-grafico" style="flex: 1; padding: 8px; border-radius: 8px; border: none; background: #e2e8f0; cursor: pointer; font-size: 13px; font-weight: bold;">Gráfico</button>
+    <button type="button" class="btn-aba-pais" data-alvo="aba-historico-aba" style="flex: 1; padding: 8px; border-radius: 8px; border: none; background: #e2e8f0; cursor: pointer; font-size: 13px; font-weight: bold;">Histórico</button>
+    <button type="button" class="btn-aba-pais" data-alvo="aba-dicas-aba" style="flex: 1; padding: 8px; border-radius: 8px; border: none; background: #e2e8f0; cursor: pointer; font-size: 13px; font-weight: bold;">Dicas</button>
+  </div>
 
-      <section class="secao-pais">
-        <h3>Dicas e materiais de apoio</h3>
-        <div id="lista-dicas" class="lista-dicas"></div>
-      </section>
+  <!-- Aba 1: Apenas o Gráfico -->
+  <div id="aba-grafico" class="conteudo-aba-pais ativa">
+    <section class="secao-pais">
+      <h3>Resumo das Emoções</h3>
+      <div class="bloco-grafico" style="position: relative; width: 100%; max-height: 250px; display: flex; justify-content: center;">
+        <canvas id="graficoEmocoes"></canvas>
+      </div>
     </section>
   </div>
+
+  <!-- Aba 2: Apenas o Histórico -->
+  <div id="aba-historico-aba" class="conteudo-aba-pais" style="display: none;">
+    <section class="secao-pais">
+      <div class="cabecalho-secao">
+        <h3>Histórico de emoções</h3>
+        <button type="button" id="btn-limpar-historico" class="btn-texto-perigo">Limpar</button>
+      </div>
+      <ul id="lista-historico" class="lista-historico"></ul>
+    </section>
+  </div>
+
+  <!-- Aba 3: Apenas as Dicas -->
+  <div id="aba-dicas-aba" class="conteudo-aba-pais" style="display: none;">
+    <section class="secao-pais">
+      <h3>Dicas e materiais de apoio</h3>
+      <div id="lista-dicas" class="lista-dicas"></div>
+    </section>
+  </div>
+</section>
 
 <!--Grafico de emoçoes-->
   <div>
